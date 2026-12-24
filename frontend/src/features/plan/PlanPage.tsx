@@ -210,7 +210,7 @@ export default function PlanPage() {
   return (
     <div className="container-page relative space-y-3 py-4">
       {/* Weekly banner */}
-      <section className="relative isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0c]">
+      <section data-keep-dark className="relative isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0c]">
         <picture className="absolute inset-0 -z-20">
           <source srcSet="/weekly_page.webp" type="image/webp" />
           <img

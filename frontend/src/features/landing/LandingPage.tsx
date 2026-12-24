@@ -29,7 +29,7 @@ export default function LandingPage() {
       <MarketingNavbar />
 
       <main id="home">
-        <section className="relative isolate min-h-[100dvh] overflow-hidden bg-[#060607]">
+        <section data-keep-dark className="relative isolate min-h-[100dvh] overflow-hidden bg-[#060607]">
           <picture className="absolute inset-0 -z-20">
             <source srcSet="/landing.webp" type="image/webp" />
             <img

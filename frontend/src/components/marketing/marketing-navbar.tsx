@@ -69,7 +69,7 @@ export function MarketingNavbar() {
   };
 
   return (
-    <Navbar className="px-3 sm:px-5 lg:px-[6.5%]">
+    <Navbar className="marketing-navbar-bar px-3 sm:px-5 lg:px-[6.5%]">
       <NavBody>
         <Logo className="relative z-20 shrink-0" />
 
@@ -86,7 +86,7 @@ export function MarketingNavbar() {
           {user ? null : (
             <Link
               to="/login"
-              className="rounded-full px-3 py-2 text-sm font-medium text-white/60 transition-colors hover:text-white"
+              className="rounded-full px-3 py-2 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
             >
               Log in
             </Link>

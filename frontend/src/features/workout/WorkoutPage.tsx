@@ -102,7 +102,7 @@ function Hero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0c]">
+    <section data-keep-dark className="relative isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0c]">
       <picture className="absolute inset-0 -z-20">
         <source srcSet="/workout_page.webp" type="image/webp" />
         <img
@@ -471,7 +471,7 @@ export default function WorkoutPage() {
           <SectionHeading
             eyebrow="Session preview"
             title="Your exercises."
-            hint={`${exerciseCount} exercises`}
+            hint={`${exerciseCount} exercise${exerciseCount === 1 ? '' : 's'}`}
           />
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {preview.muscles.flatMap((group) =>

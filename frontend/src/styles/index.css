@@ -139,6 +139,10 @@
     background-image: none;
   }
 
+  select::picker-icon {
+    display: none;
+  }
+
   select::-ms-expand {
     display: none;
   }
@@ -429,6 +433,24 @@ html.light :where(.plan-theme, .marketing-theme) :where(.bg-white\/\[0\.02\], .b
 
 html.light :where(.plan-theme, .marketing-theme) :where(.bg-white\/\[0\.06\], .bg-white\/\[0\.07\], .bg-white\/\[0\.08\], .bg-white\/10, .bg-white\/15):not([data-keep-dark]):not([data-keep-dark] *) {
   background-color: hsl(var(--foreground) / 0.08);
+}
+
+html.light [data-keep-dark] {
+  --background: 240 8% 2.4%;
+  --foreground: 40 33% 94%;
+  --card: 240 6% 5%;
+  --card-foreground: 40 33% 94%;
+  --muted: 240 4% 8%;
+  --muted-foreground: 240 5% 64%;
+  --border: 240 5% 15%;
+  color: hsl(40 33% 94%);
+  color-scheme: dark;
+}
+
+html.light .marketing-navbar-bar {
+  background-color: hsl(var(--background) / 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid hsl(var(--border));
 }
 
 @media (hover: none) {

@@ -180,7 +180,7 @@ function buildInsights({ plannedCount, sessionsByDate, plannedDates, sessions, a
   if (avgSessionMin > 0) {
     insights.push({
       key: 'gym_time',
-      text: `You average ${avgSessionMin} minutes per session.`
+      text: `You average ${avgSessionMin} minute${avgSessionMin === 1 ? '' : 's'} per session.`
     });
   }
 

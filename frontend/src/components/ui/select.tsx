@@ -14,7 +14,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
           ...style
         }}
         className={cn(
-          'block h-11 w-full appearance-none rounded-xl border border-input bg-background px-3 py-2 pr-9 text-base text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50',
+          'inline-block h-11 w-full appearance-none overflow-hidden text-ellipsis whitespace-nowrap rounded-xl border border-input bg-background px-3 py-2 pr-9 text-base text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         {...props}

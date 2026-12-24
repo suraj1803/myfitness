@@ -12,7 +12,7 @@ import { formatWait } from '@/lib/utils';
 import { useLogin } from './api';
 
 const inputClassName =
-  'h-12 rounded-xl border-white/10 bg-white/[0.04] px-4 text-[#f7f2e8] placeholder:text-white/25 focus-visible:border-[#e11d2e] focus-visible:ring-[#e11d2e]/30';
+  'h-12 rounded-xl border-white/10 bg-white/[0.04] px-4 text-[#f7f2e8] placeholder:text-muted-foreground/70 focus-visible:border-[#e11d2e] focus-visible:ring-[#e11d2e]/30';
 
 export default function LoginPage() {
   const navigate = useNavigate();

@@ -1,4 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const BENEFITS = [
   {
@@ -26,13 +27,16 @@ export function AuthLayout() {
         <main className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-5 py-10 sm:px-10 lg:px-14 xl:px-20">
           <Link
             to="/"
-            className="group absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-white/45 transition-colors hover:text-white sm:left-6 sm:top-6"
+            className="group absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 text-sm font-medium text-foreground/60 transition-colors hover:text-foreground sm:left-6 sm:top-6"
           >
             <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">
               ←
             </span>
             Back
           </Link>
+          <div className="absolute right-4 top-3 z-10 sm:right-6 sm:top-4">
+            <ThemeToggle />
+          </div>
           <div
             className="pointer-events-none absolute -left-40 bottom-0 size-[28rem] rounded-full bg-[#e11d2e]/10 blur-[130px]"
             aria-hidden="true"
