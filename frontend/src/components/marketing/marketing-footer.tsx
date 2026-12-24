@@ -41,7 +41,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-5 text-[11px] tracking-wide text-white/35 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} FitZone. All rights reserved.</p>
+          <p>© {year} {SITE.name} · {SITE.author}. All rights reserved.</p>
         </div>
       </div>
     </footer>

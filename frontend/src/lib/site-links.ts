@@ -1,8 +1,9 @@
 export const SITE = {
   name: 'FitZone',
-  github: 'https://github.com/Brijesh667',
-  linkedin: 'https://www.linkedin.com/in/brijesh-kumar-56093832a/',
-  email: 'bk767042@gmail.com'
+  author: 'Suraj Biswas',
+  github: 'https://github.com/suraj1803',
+  linkedin: 'https://www.linkedin.com/in/suraj-biswas-922a13234/',
+  email: 'surajbiswas182003@gmail.com'
 } as const;
 
 export const CONTACT_HREF = `mailto:${SITE.email}`;
