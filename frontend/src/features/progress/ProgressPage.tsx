@@ -28,15 +28,15 @@ import type { HeatmapResponse } from '@/lib/types';
 import { useAnalytics, useHeatmap } from './api';
 
 const RED = '#e11d2e';
-const GRID = 'rgba(255,255,255,0.08)';
-const MUTED = 'rgba(247,242,232,0.42)';
+const GRID = 'hsl(var(--border))';
+const MUTED = 'hsl(var(--muted-foreground))';
 
 const tooltipStyle = {
-  background: '#0a0a0c',
-  border: '1px solid rgba(255,255,255,0.12)',
+  background: 'hsl(var(--popover))',
+  border: '1px solid hsl(var(--border))',
   borderRadius: '12px',
   fontSize: '12px',
-  color: '#f7f2e8'
+  color: 'hsl(var(--popover-foreground))'
 };
 
 type Analytics = ReturnType<typeof useAnalytics>['data'];
@@ -383,8 +383,9 @@ export default function ProgressPage() {
                 barClassName="bg-[linear-gradient(90deg,#e11d2e,#ff5a6b)]"
               />
               <p className="mt-2 text-[11px] text-white/30">
-                {formatNumber(summary.setsCompleted)} of {formatNumber(summary.setsPlanned)} sets
-                logged
+                {typeof summary.plannedDays === 'number' && summary.plannedDays > 0
+                  ? `${formatNumber(summary.activeDays ?? 0)} of ${formatNumber(summary.plannedDays)} planned ${summary.plannedDays === 1 ? 'day' : 'days'}`
+                  : `${formatNumber(summary.setsCompleted)} of ${formatNumber(summary.setsPlanned)} sets logged`}
               </p>
             </Card>
 

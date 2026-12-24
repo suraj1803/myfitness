@@ -211,7 +211,7 @@ export default function DietPlanPage() {
   const path = (suffix: string) => `${suffix}`;
 
   return (
-    <div className="container-page py-5 sm:py-8">
+    <div className="container-page pb-24 pt-5 sm:py-8">
       <Link to="/diet" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ChevronLeft className="h-4 w-4" /> Today’s diet
       </Link>
@@ -311,8 +311,8 @@ export default function DietPlanPage() {
         </div>
       </Card>
 
-      <div className="mt-5 overflow-x-auto pb-1">
-        <div className="flex gap-2" role="tablist" aria-label="Diet plan days">
+      <div className="no-scrollbar mt-5 overflow-x-auto pb-1">
+        <div className="flex gap-2 sm:flex-wrap" role="tablist" aria-label="Diet plan days">
           {draft.days.map((entry) => {
             const selected = entry.day === activeDay;
             return (

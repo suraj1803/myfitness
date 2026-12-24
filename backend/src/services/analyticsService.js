@@ -228,6 +228,7 @@ export async function getSummary(user, { range = 'week', date } = {}) {
   );
 
   const consistencyPct = Math.round(averageScore(sessionsByDate, plannedDates) * 100);
+  const activeDays = plannedDates.filter((d) => scoreOf(sessionsByDate.get(d)) > 0).length;
   const sets = sumSets(rangeSessions);
   const gymTimeSec = rangeSessions.reduce((sum, session) => sum + (session.durationSec ?? 0), 0);
   const timedSessions = rangeSessions.filter((session) => (session.durationSec ?? 0) > 0);
@@ -269,6 +270,8 @@ export async function getSummary(user, { range = 'week', date } = {}) {
   return {
     range: { ...rangeDates },
     consistencyPct,
+    plannedDays: plannedDates.length,
+    activeDays,
     streak,
     gymTimeMin: Math.round(gymTimeSec / 60),
     avgSessionMin,

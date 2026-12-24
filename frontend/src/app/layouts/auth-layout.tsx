@@ -42,7 +42,7 @@ export function AuthLayout() {
           </div>
         </main>
 
-        <aside className="relative hidden min-h-[100dvh] p-4 lg:block">
+        <aside data-keep-dark className="relative hidden min-h-[100dvh] p-4 lg:block">
           <div className="relative h-[calc(100dvh-2rem)] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0a0a0c]">
             <picture className="absolute inset-0">
               <source srcSet="/side_image.webp" type="image/webp" />

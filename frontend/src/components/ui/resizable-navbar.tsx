@@ -88,7 +88,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
       style={{ minWidth: '660px' }}
       className={cn(
         'relative z-[60] mx-auto hidden w-full flex-row items-center justify-between self-start rounded-full border border-transparent px-4 py-2.5 lg:flex',
-        visible && 'border-white/10 bg-[#08080a]/85',
+        visible && 'border-border bg-card/90',
         className
       )}
     >
@@ -119,14 +119,14 @@ export const NavItems = ({ items, activeLink, className, onItemClick }: NavItems
             onClick={(event) => onItemClick?.(event, item)}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'relative rounded-full px-4 py-2 text-white/60 transition-colors duration-200 hover:text-white',
-              active && 'text-white'
+              'relative rounded-full px-4 py-2 text-foreground/65 transition-colors duration-200 hover:text-foreground',
+              active && 'text-foreground'
             )}
           >
             {hovered === idx && (
               <motion.div
                 layoutId="nav-hover"
-                className="absolute inset-0 h-full w-full rounded-full bg-white/[0.07]"
+                className="absolute inset-0 h-full w-full rounded-full bg-foreground/[0.07]"
               />
             )}
             {active && hovered !== idx ? (
@@ -158,7 +158,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
       transition={{ type: 'spring', stiffness: 220, damping: 32 }}
       className={cn(
         'relative z-50 mx-auto flex w-full max-w-[calc(100vw-1.5rem)] flex-col items-center justify-between border border-transparent bg-transparent py-2.5 lg:hidden',
-        visible && 'border-white/10 bg-[#08080a]/90',
+        visible && 'border-border bg-card/95',
         className
       )}
     >
@@ -196,7 +196,7 @@ export const MobileNavMenu = ({
       )}
       <div
         className={cn(
-          'absolute inset-x-0 top-[3.75rem] z-50 flex w-full animate-fade-up flex-col items-stretch gap-1 rounded-2xl border border-white/10 bg-[#0b0b0e] p-3 shadow-[0_28px_60px_-30px_rgba(0,0,0,1)] backdrop-blur-xl',
+          'absolute inset-x-0 top-[3.75rem] z-50 flex w-full animate-fade-up flex-col items-stretch gap-1 rounded-2xl border border-border bg-card p-3 shadow-[0_28px_60px_-30px_rgba(0,0,0,0.45)] backdrop-blur-xl',
           className
         )}
       >
@@ -219,7 +219,7 @@ export const MobileNavToggle = ({
       onClick={onClick}
       aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
       aria-expanded={isOpen}
-      className="relative z-20 grid size-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d2e]"
+      className="relative z-20 grid size-10 place-items-center rounded-full border border-border bg-foreground/[0.04] text-foreground transition-colors hover:border-foreground/30 hover:bg-foreground/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e11d2e]"
     >
       {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
     </button>

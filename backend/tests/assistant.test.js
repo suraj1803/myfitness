@@ -5,6 +5,7 @@ import { ingestDocuments } from '../src/rag/ingest.js';
 import { vectorStore } from '../src/rag/vectorStore.js';
 import { RagChunk } from '../src/models/RagChunk.js';
 import { mockEmbedding, mockProvider } from '../src/llm/mock.js';
+import { resolveGeminiModel } from '../src/llm/gemini.js';
 import { runAssistant } from '../src/services/assistantService.js';
 
 const planInput = {
@@ -185,5 +186,11 @@ describe('rag assistant', () => {
     expect(calls).toBe(2);
     expect(result.plan.days).toHaveLength(7);
     expect(result.plan.assumptions.join(' ')).toMatch(/knowledge-base/i);
+  });
+
+  it('remaps deprecated Gemini models to supported models', () => {
+    expect(resolveGeminiModel('gemini-2.5-flash')).toBe('gemini-3.5-flash-lite');
+    expect(resolveGeminiModel('models/gemini-2.5-flash')).toBe('gemini-3.5-flash-lite');
+    expect(resolveGeminiModel('gemini-3.5-flash-lite')).toBe('gemini-3.5-flash-lite');
   });
 });

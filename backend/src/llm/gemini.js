@@ -4,6 +4,16 @@ import { parseJsonText } from './parse.js';
 
 const BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
+const DEPRECATED_GENERATE_MODELS = new Map([
+  ['gemini-2.5-flash', 'gemini-3.5-flash-lite'],
+  ['gemini-2.0-flash', 'gemini-3.5-flash-lite']
+]);
+
+export function resolveGeminiModel(rawModel) {
+  const normalized = String(rawModel ?? '').replace(/^models\//, '').trim();
+  return DEPRECATED_GENERATE_MODELS.get(normalized) ?? normalized;
+}
+
 function assertConfigured() {
   if (
     !env.LLM_API_KEY ||
@@ -57,9 +67,10 @@ export const geminiProvider = {
   name: 'gemini',
 
   async embed(texts) {
-    const data = await request(`models/${env.EMBEDDING_MODEL}:batchEmbedContents`, {
+    const model = String(env.EMBEDDING_MODEL ?? '').replace(/^models\//, '').trim();
+    const data = await request(`models/${model}:batchEmbedContents`, {
       requests: texts.map((text) => ({
-        model: `models/${env.EMBEDDING_MODEL}`,
+        model: `models/${model}`,
         content: { parts: [{ text }] },
         ...(env.EMBEDDING_DIMENSIONS
           ? { outputDimensionality: env.EMBEDDING_DIMENSIONS }
@@ -70,7 +81,8 @@ export const geminiProvider = {
   },
 
   async generate({ system, user }) {
-    const data = await request(`models/${env.LLM_MODEL}:generateContent`, {
+    const model = resolveGeminiModel(env.LLM_MODEL);
+    const data = await request(`models/${model}:generateContent`, {
       systemInstruction: { parts: [{ text: system }] },
       contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: { responseMimeType: 'application/json' }

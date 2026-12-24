@@ -135,8 +135,8 @@ export default function LibraryPage() {
           />
         </div>
 
-        <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-          <div className="flex gap-2">
+        <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:overflow-visible sm:px-0">
+          <div className="flex gap-2 sm:flex-wrap">
             <button
               type="button"
               onClick={() => selectMuscle(undefined)}

@@ -315,7 +315,7 @@ export default function ExerciseSessionPage() {
         : 'border-white/10 bg-white/[0.02] text-white/45';
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6 sm:py-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:py-6">
       <div className="flex items-center justify-between gap-3">
         <Link to="/workout" className="text-sm text-white/45 transition-colors hover:text-white">
           Back to workout

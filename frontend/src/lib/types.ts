@@ -155,6 +155,8 @@ export interface AnalyticsMuscle {
 export interface AnalyticsSummary {
   range: { from: string; to: string; label: string };
   consistencyPct: number;
+  plannedDays?: number;
+  activeDays?: number;
   streak: { current: number; best: number };
   gymTimeMin: number;
   avgSessionMin: number;

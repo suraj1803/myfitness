@@ -79,12 +79,37 @@
     color: hsl(var(--foreground));
   }
 
+  html.light .marketing-theme,
+  html.light .plan-theme {
+    --background: 40 25% 97%;
+    --foreground: 240 10% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 9%;
+    --muted: 40 14% 93%;
+    --muted-foreground: 240 5% 40%;
+    --border: 40 10% 85%;
+    --input: 40 10% 80%;
+    --primary: 356 77% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 14% 93%;
+    --secondary-foreground: 240 10% 12%;
+    --accent: 356 77% 48%;
+    --accent-foreground: 0 0% 100%;
+    --ring: 356 77% 48%;
+    color-scheme: light;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
   * {
     @apply border-border;
   }
 
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -105,6 +130,17 @@
   textarea,
   select {
     font-size: 16px;
+  }
+
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+
+  select::-ms-expand {
+    display: none;
   }
 
   :focus-visible {
@@ -310,6 +346,89 @@
     );
     mask-image: linear-gradient(to bottom, black 8%, rgba(0, 0, 0, 0.7) 55%, transparent 96%);
   }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Light-mode surface and contrast adaptation for pages that use dark palette utility classes */
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-\[\#060607\]):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--background));
+}
+
+html.light :where(.plan-theme, .marketing-theme).bg-\[\#060607\] {
+  background-color: hsl(var(--background));
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-\[\#060607\]\/90):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--background) / 0.92);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-\[\#0a0a0c\], .bg-\[\#08080a\], .bg-\[\#0b0b0e\], .bg-\[\#0d0d10\]):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--card));
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-\[\#0a0a0c\]\/95, .bg-\[\#08080a\]\/85, .bg-\[\#08080a\]\/90):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--card) / 0.94);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-\[\#121214\], .bg-\[\#151517\], .bg-\[\#17171a\]):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--muted));
+}
+
+html.light :where(.plan-theme, .marketing-theme).text-\[\#f7f2e8\],
+html.light :where(.plan-theme, .marketing-theme) :where(.text-\[\#f7f2e8\]):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground));
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.text-white\/25, .text-white\/30):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground) / 0.5);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.text-white\/35, .text-white\/40):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground) / 0.58);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.text-white\/45, .text-white\/50):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground) / 0.65);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.text-white\/55, .text-white\/60):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground) / 0.72);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.text-white\/65, .text-white\/70):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground) / 0.78);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.text-white\/75, .text-white\/80, .text-white\/85, .text-white\/90):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: hsl(var(--foreground) / 0.88);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.border-white\/5, .border-white\/10, .border-white\/\[0\.06\], .border-white\/\[0\.08\]):not([data-keep-dark]):not([data-keep-dark] *) {
+  border-color: hsl(var(--foreground) / 0.12);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.border-white\/15, .border-white\/20, .border-white\/25, .border-white\/30):not([data-keep-dark]):not([data-keep-dark] *) {
+  border-color: hsl(var(--foreground) / 0.18);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.divide-white\/10):not([data-keep-dark]):not([data-keep-dark] *) > :not([hidden]) ~ :not([hidden]) {
+  border-color: hsl(var(--foreground) / 0.12);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-white\/\[0\.02\], .bg-white\/\[0\.03\], .bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-white\/5):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--foreground) / 0.04);
+}
+
+html.light :where(.plan-theme, .marketing-theme) :where(.bg-white\/\[0\.06\], .bg-white\/\[0\.07\], .bg-white\/\[0\.08\], .bg-white\/10, .bg-white\/15):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: hsl(var(--foreground) / 0.08);
 }
 
 @media (hover: none) {

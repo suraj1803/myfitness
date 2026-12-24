@@ -28,7 +28,7 @@ function AvatarLink() {
     <Link
       to="/profile"
       aria-label="Open profile"
-      className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white/[0.05] text-sm font-semibold text-white/70 transition-colors hover:border-white/25 hover:text-white"
+      className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-border bg-foreground/[0.05] text-sm font-semibold text-foreground/75 transition-colors hover:border-foreground/30 hover:text-foreground"
     >
       {user?.avatarUrl ? (
         <img src={assetUrl(user.avatarUrl) ?? undefined} alt="" className="h-full w-full object-cover" />
@@ -73,7 +73,7 @@ export function AppLayout() {
         Skip to content
       </a>
 
-      <Navbar className="border-b border-white/10 bg-[#060607]/90 px-3 backdrop-blur-md sm:px-5 lg:px-[6.5%]">
+      <Navbar className="border-b border-border bg-background/90 px-3 backdrop-blur-md sm:px-5 lg:px-[6.5%]">
         <NavBody>
           <Logo to="/dashboard" className="relative z-20 shrink-0" />
 
@@ -88,7 +88,7 @@ export function AppLayout() {
           />
 
           <div className="relative z-20 flex shrink-0 items-center gap-1">
-            <ThemeToggle onDark />
+            <ThemeToggle />
             <AvatarLink />
           </div>
         </NavBody>
@@ -97,7 +97,7 @@ export function AppLayout() {
           <MobileNavHeader>
             <Logo to="/dashboard" className="relative z-20 shrink-0" />
             <div className="relative z-20 flex items-center gap-1">
-              <ThemeToggle onDark />
+              <ThemeToggle />
               <AvatarLink />
               <MobileNavToggle isOpen={menuOpen} onClick={() => setMenuOpen((open) => !open)} />
             </div>
@@ -120,8 +120,8 @@ export function AppLayout() {
                     className={cn(
                       'flex items-center justify-between rounded-xl px-3 py-3 text-left text-[15px] font-medium transition-colors',
                       active
-                        ? 'bg-white/[0.06] text-white'
-                        : 'text-white/65 hover:bg-white/[0.05] hover:text-white'
+                        ? 'bg-foreground/[0.08] text-foreground'
+                        : 'text-foreground/70 hover:bg-foreground/[0.05] hover:text-foreground'
                     )}
                   >
                     {item.name}
@@ -133,11 +133,11 @@ export function AppLayout() {
               })}
             </nav>
 
-            <div className="mt-2 border-t border-white/10 pt-3">
+            <div className="mt-2 border-t border-border pt-3">
               <Link
                 to="/profile"
                 onClick={() => setMenuOpen(false)}
-                className="flex h-11 items-center justify-center rounded-full border border-white/15 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white"
+                className="flex h-11 items-center justify-center rounded-full border border-border text-sm font-medium text-foreground/80 transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
               >
                 Profile
               </Link>
@@ -150,7 +150,7 @@ export function AppLayout() {
         id="main-content"
         tabIndex={-1}
         key={location.pathname}
-        className="min-w-0 animate-fade-up pb-10 pt-[4.75rem]"
+        className="min-w-0 animate-fade-up pb-10 pt-20"
       >
         <Outlet />
       </main>

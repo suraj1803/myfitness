@@ -15,7 +15,7 @@ const queryClient = new QueryClient({
 
 function Toasts() {
   const { theme } = useTheme();
-  return <Toaster position="top-center" theme={theme} richColors closeButton />;
+  return <Toaster position="top-right" offset="4.75rem" theme={theme} richColors closeButton />;
 }
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
